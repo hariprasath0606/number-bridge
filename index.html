@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NUMBER BRIDGE – Math Puzzle Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud" aria-label="Game Status and Controls">
+      <div class="hud-brand">
+        <div class="brand-badge" aria-hidden="true">🌉</div>
+        <div class="brand-text">
+          <h1>NUMBER BRIDGE</h1>
+          <span class="subtitle">Math Puzzle Adventure</span>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill level-pill">
+          <span class="stat-label">LEVEL</span>
+          <span class="stat-value" id="hud-level">1 / 2</span>
+        </div>
+
+        <div class="targets-group" id="hud-targets" aria-live="polite">
+          <!-- Populated dynamically for 1 or 2 simultaneous targets -->
+        </div>
+
+        <div class="stat-pill score-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+
+        <div class="stat-pill timer-pill" id="timer-pill">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="hud-time">60s</span>
+        </div>
+
+        <div class="stat-pill lives-pill" id="lives-pill" title="Remaining Hearts">
+          <span class="stat-label">HEARTS</span>
+          <span class="stat-value" id="hud-lives">❤️❤️❤️</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn" id="btn-instructions" title="Instructions" aria-label="Instructions">?</button>
+        <button class="icon-btn" id="btn-mute" title="Toggle Sound & Music" aria-label="Toggle Sound and Music">🔊</button>
+        <button class="btn btn-secondary" id="btn-pause" title="Pause Game (P)">⏸ Pause</button>
+        <button class="btn btn-warning" id="btn-restart" title="Restart Level (R)">↻ Restart</button>
+      </div>
+    </header>
+
+    <!-- Main Game Stage -->
+    <main class="stage-container">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Number Bridge Game Canvas"></canvas>
+
+        <!-- Start / Title Overlay -->
+        <section class="overlay active" id="overlay-title" role="dialog" aria-labelledby="title-heading">
+          <div class="modal-card modal-hero">
+            <div class="hero-tag">2D MATH PUZZLE ADVENTURE</div>
+            <h2 id="title-heading">NUMBER BRIDGE</h2>
+            <p class="modal-desc">
+              Cross the river canyon by stepping on the exact number tiles that add up to the target sum.
+              Avoid hazards and unlock the bridge gate before time runs out!
+            </p>
+            <div class="level-select-grid" id="level-select-grid" aria-label="Choose Level">
+              <!-- Populated dynamically for Levels 1–5 -->
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-lg" id="btn-start-game">▶ Start Level 1</button>
+              <button class="btn btn-secondary btn-lg" id="btn-open-instructions">📖 How to Play</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Overlay -->
+        <section class="overlay" id="overlay-instructions" role="dialog" aria-labelledby="inst-heading">
+          <div class="modal-card modal-wide">
+            <h2 id="inst-heading">How to Play</h2>
+            <div class="inst-grid">
+              <div class="inst-item">
+                <div class="inst-icon">⌨️</div>
+                <h3>Move Your Explorer</h3>
+                <p>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> (or the on-screen D-Pad on mobile) to walk smoothly across the bridge.</p>
+              </div>
+              <div class="inst-item">
+                <div class="inst-icon">🔢</div>
+                <h3>Hit the Target Sum</h3>
+                <p>Step on numbered tiles to add them to your <strong>Current Sum</strong>. Each tile is counted once when stepped on.</p>
+              </div>
+              <div class="inst-item">
+                <div class="inst-icon">🌉</div>
+                <h3>Open the Bridge</h3>
+                <p>When your Current Sum <strong>matches the Target</strong>, the bridge gate opens and you win the level! Going <strong>over the target</strong> triggers an error.</p>
+              </div>
+              <div class="inst-item">
+                <div class="inst-icon">⚡</div>
+                <h3>Levels 2–5: Multi-Targets &amp; Hazards</h3>
+                <p>Match <strong>2 or 3 simultaneous targets</strong> (<span class="badge-cyan">◆</span> <span class="badge-gold">★</span> <span class="badge-rose">◈</span> <span class="badge-mint">▲</span>) while dodging moving gear drones, sliding blocks, and timed spike pads!</p>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-lg" id="btn-close-instructions">Got It – Let’s Play!</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section class="overlay" id="overlay-pause" role="dialog" aria-labelledby="pause-heading">
+          <div class="modal-card">
+            <div class="status-emoji">⏸️</div>
+            <h2 id="pause-heading">Game Paused</h2>
+            <p class="modal-desc">Take a breather and plan your next calculation.</p>
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-lg" id="btn-resume">▶ Resume</button>
+              <button class="btn btn-warning btn-lg" id="btn-pause-restart">↻ Restart Level</button>
+              <button class="btn btn-secondary" id="btn-pause-help">📖 Instructions</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Exceeded Sum / Game Over Overlay -->
+        <section class="overlay" id="overlay-gameover" role="dialog" aria-labelledby="gameover-heading">
+          <div class="modal-card modal-danger">
+            <div class="status-emoji" id="gameover-emoji">⚠️</div>
+            <h2 id="gameover-heading">Sum Exceeded!</h2>
+            <p class="modal-desc" id="gameover-message">
+              Your sum went past the target number. Try a different tile combination!
+            </p>
+            <div class="summary-box" id="gameover-summary"></div>
+            <div class="modal-actions">
+              <button class="btn btn-warning btn-lg" id="btn-retry-level">↻ Restart Level</button>
+              <button class="btn btn-secondary" id="btn-gameover-home">🏠 Main Menu</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Level Complete / Victory Overlay -->
+        <section class="overlay" id="overlay-win" role="dialog" aria-labelledby="win-heading">
+          <div class="modal-card modal-success">
+            <div class="status-emoji" id="win-emoji">🎉</div>
+            <h2 id="win-heading">Bridge Unlocked!</h2>
+            <p class="modal-desc" id="win-message">Awesome math skills! You crossed the bridge safely.</p>
+            <div class="score-breakdown" id="win-breakdown"></div>
+            <div class="modal-actions">
+              <button class="btn btn-primary btn-lg" id="btn-next-level">Next Level ➡</button>
+              <button class="btn btn-secondary btn-lg" id="btn-replay-level">↻ Replay Level</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mobile / Touch D-Pad Controls -->
+      <div class="touch-controls" id="touch-controls" aria-label="Touch Movement Controls">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">◀</button>
+          <div class="dpad-center" aria-hidden="true">●</div>
+          <button class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">▼</button>
+        </div>
+        <div class="touch-hint">Hold arrows to walk • Match target sum to open the bridge!</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
