@@ -128,6 +128,14 @@ html, body {
   line-height: 1.2;
 }
 
+.best-pill {
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.best-pill .stat-value {
+  color: #fde047;
+}
+
 .targets-group {
   display: flex;
   flex-wrap: wrap;
