@@ -1082,10 +1082,17 @@
         ctx.globalAlpha = 0.42;
       }
 
-      // Glow when active
+      // Glow & proximity pulse when player approaches
       if (!tile.collected) {
+        const near = Math.hypot(player.x - cx, player.y - cy) < 82;
         ctx.shadowColor = targetObj.glow;
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = near ? 20 : 12;
+        if (near) {
+          ctx.strokeStyle = targetObj.color;
+          ctx.lineWidth = 2;
+          drawRoundedRect(tile.x - 4, tile.y - 4, tile.w + 8, tile.h + 8, 14);
+          ctx.stroke();
+        }
       }
 
       // Tile Body
