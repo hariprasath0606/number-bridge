@@ -688,6 +688,7 @@
         score += 50 + streakBonus;
         if (streakBonus > 0) {
           spawnFloatingText(tile.x + tile.w / 2, tile.y + tile.h + 14, `+${streakBonus} STREAK`, "#fde047");
+          window.soundEngine.playCombo(tileStreak);
         }
         if (newSum === targetObj.value) {
           window.soundEngine.playTargetMatched();

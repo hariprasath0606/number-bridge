@@ -75,6 +75,11 @@ class SoundEngine {
     }
   }
 
+  playCombo(streak = 2) {
+    const base = 660 + Math.min(streak, 6) * 45;
+    this.playTone(base, 0.09, "sine", 0.1, 0.04, base * 1.25);
+  }
+
   playTargetMatched() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((n, idx) => this.playTone(n, 0.16, "triangle", 0.14, idx * 0.06));
