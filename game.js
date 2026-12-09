@@ -129,6 +129,7 @@
     timeLeft = levelData.timeLimit;
     lastWholeSecond = Math.ceil(timeLeft);
     lives = levelData.lives;
+    tileStreak = 0;
     gateOpenProgress = 0;
     bridgeAnimTimer = 0;
     shakeTimer = 0;
@@ -371,6 +372,7 @@
     if (player.invulnTimer > 0 || gameState !== STATES.PLAYING) return;
 
     lives -= 1;
+    tileStreak = 0;
     player.invulnTimer = 1.25;
     shakeTimer = 0.25;
     window.soundEngine.playHit();
@@ -679,7 +681,12 @@
           return;
         }
 
-        score += 50;
+        tileStreak += 1;
+        const streakBonus = tileStreak > 1 ? (tileStreak - 1) * 15 : 0;
+        score += 50 + streakBonus;
+        if (streakBonus > 0) {
+          spawnFloatingText(tile.x + tile.w / 2, tile.y + tile.h + 14, `+${streakBonus} STREAK`, "#fde047");
+        }
         if (newSum === targetObj.value) {
           window.soundEngine.playTargetMatched();
           spawnFloatingText(
