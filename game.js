@@ -1399,6 +1399,16 @@
   // UI Button Bindings
   document.getElementById("btn-start-game").addEventListener("click", startGameFromBeginning);
   document.getElementById("btn-open-instructions").addEventListener("click", openInstructions);
+  const btnResetProgress = document.getElementById("btn-reset-progress");
+  if (btnResetProgress) {
+    btnResetProgress.addEventListener("click", () => {
+      window.soundEngine.playClick();
+      savedProgress = { bestScore: 0, completedLevels: [] };
+      persistProgress();
+      buildLevelSelector();
+      renderHud();
+    });
+  }
   document.getElementById("btn-instructions").addEventListener("click", openInstructions);
   document.getElementById("btn-pause-help").addEventListener("click", openInstructions);
   document.getElementById("btn-close-instructions").addEventListener("click", closeInstructions);
