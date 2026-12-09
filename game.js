@@ -449,6 +449,11 @@
     const lifeBonus = lives * 75;
     const levelClearBonus = levelData.baseScore;
     score += levelClearBonus + timeBonus + lifeBonus;
+    if (!savedProgress.completedLevels.includes(levelData.id)) {
+      savedProgress.completedLevels.push(levelData.id);
+      persistProgress();
+      buildLevelSelector();
+    }
     renderHud();
 
     const isFinalLevel = currentLevelIdx >= window.GAME_LEVELS.length - 1;
@@ -1399,8 +1404,10 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "level-btn";
+      const cleared = savedProgress.completedLevels.includes(lvl.id);
+      if (cleared) btn.classList.add("cleared");
       btn.innerHTML = `
-        <strong>Level ${lvl.id}</strong>
+        <strong>Level ${lvl.id}${cleared ? " ✓" : ""}</strong>
         <span>${lvl.name}</span>
         <small>${lvl.difficulty} • ${lvl.targets.length} Target${lvl.targets.length > 1 ? "s" : ""}</small>
       `;

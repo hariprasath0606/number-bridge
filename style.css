@@ -360,6 +360,11 @@ html, body {
   background: rgba(30, 58, 138, 0.45);
 }
 
+.level-btn.cleared {
+  border-color: rgba(74, 222, 128, 0.55);
+  background: rgba(16, 185, 129, 0.14);
+}
+
 .level-btn strong {
   font-size: 0.82rem;
   color: #fde047;
