@@ -21,6 +21,7 @@
   const hudLevel = document.getElementById("hud-level");
   const hudTargets = document.getElementById("hud-targets");
   const hudScore = document.getElementById("hud-score");
+  const hudBest = document.getElementById("hud-best");
   const hudTime = document.getElementById("hud-time");
   const timerPill = document.getElementById("timer-pill");
   const hudLives = document.getElementById("hud-lives");
@@ -70,6 +71,16 @@
   let worldTime = 0;
   let shakeTimer = 0;
   let gateOpenProgress = 0; // 0 = closed, 1 = open
+  let tileStreak = 0;
+  const STORAGE_KEY = "number_bridge_progress_v1";
+  let savedProgress = { bestScore: 0, completedLevels: [] };
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) savedProgress = { ...savedProgress, ...JSON.parse(raw) };
+  } catch (_) {}
+  function persistProgress() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProgress)); } catch (_) {}
+  }
   let bridgeAnimTimer = 0;
 
   const player = {
