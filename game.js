@@ -793,6 +793,13 @@
     return THEME_PALETTES[key] || THEME_PALETTES.sunlit;
   }
 
+  const SKY_STARS = Array.from({ length: 28 }, (_, i) => ({
+    x: ((i * 137) % 920) + 20,
+    y: ((i * 53) % 105) + 14,
+    r: (i % 3) * 0.6 + 1.0,
+    phase: i * 0.7
+  }));
+
   function renderEnvironment() {
     const theme = getTheme();
 
@@ -803,6 +810,16 @@
     skyGrad.addColorStop(1, theme.sky[2]);
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    if (levelData && (levelData.theme === "stormy" || levelData.theme === "citadel")) {
+      for (const s of SKY_STARS) {
+        const tw = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(worldTime * 2.6 + s.phase));
+        ctx.fillStyle = `rgba(248, 250, 252, ${tw})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
 
     // Sun or Moon
     ctx.save();
