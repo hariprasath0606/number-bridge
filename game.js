@@ -440,7 +440,9 @@
     bridgeAnimTimer = 0;
     window.soundEngine.playBridgeOpen();
     spawnFloatingText(levelData.bridge.gateX - 40, levelData.bridge.y + 45, "BRIDGE OPEN!", "#4ade80");
-    spawnParticles(levelData.bridge.gateX, 270, "#4ade80", 26, 175);
+    ["#4ade80", "#fde047", "#38bdf8", "#f472b6"].forEach((clr, idx) => {
+      spawnParticles(levelData.bridge.gateX, 210 + idx * 40, clr, 12, 185);
+    });
     renderHud();
   }
 
