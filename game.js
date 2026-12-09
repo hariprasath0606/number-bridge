@@ -283,6 +283,7 @@
       if (isMatched) card.classList.add("matched");
       if (isExceeded) card.classList.add("exceeded");
 
+      const pct = Math.min(100, Math.round((current / Math.max(1, t.value)) * 100));
       card.innerHTML = `
         <div class="target-metric">
           <span class="stat-label">${t.symbol} TARGET</span>
@@ -293,6 +294,7 @@
           <span class="stat-label">CURRENT</span>
           <span class="stat-value" style="color:${isExceeded ? "#f87171" : isMatched ? "#4ade80" : "#ffffff"}">${current}</span>
         </div>
+        <div class="target-progress"><div class="target-progress-fill" style="width:${pct}%;background:${isExceeded ? "#ef4444" : isMatched ? "#22c55e" : t.color}"></div></div>
       `;
       hudTargets.appendChild(card);
     });

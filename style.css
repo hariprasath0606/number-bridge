@@ -145,10 +145,12 @@ html, body {
 }
 
 .target-pair-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 5px 12px;
+  padding: 5px 12px 8px;
   border-radius: 12px;
   background: rgba(30, 41, 59, 0.95);
   border: 2px solid rgba(251, 191, 36, 0.55);
@@ -183,6 +185,20 @@ html, body {
   color: rgba(255, 255, 255, 0.28);
   font-weight: 800;
   font-size: 1rem;
+}
+
+.target-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.target-progress-fill {
+  height: 100%;
+  transition: width 0.2s ease;
 }
 
 .timer-pill.urgent {
