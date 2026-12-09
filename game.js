@@ -252,6 +252,11 @@
 
     hudLevel.textContent = `${levelData.id} / ${window.GAME_LEVELS.length}`;
     hudScore.textContent = score.toLocaleString();
+    if (score > savedProgress.bestScore) {
+      savedProgress.bestScore = score;
+      persistProgress();
+    }
+    if (hudBest) hudBest.textContent = savedProgress.bestScore.toLocaleString();
 
     const secs = Math.max(0, Math.ceil(timeLeft));
     hudTime.textContent = `${secs}s`;
