@@ -1347,6 +1347,8 @@
       } else if (gameState === STATES.INSTRUCTIONS) {
         closeInstructions();
       }
+    } else if (e.code === "KeyM") {
+      btnMute.click();
     } else if (e.code === "KeyR") {
       if (
         gameState === STATES.PLAYING ||
