@@ -937,6 +937,16 @@
     ctx.fillRect(b.x, b.y + 3, b.w, 4);
     ctx.fillRect(b.x, b.y + b.h - 7, b.w, 4);
 
+    // Suspension tower posts
+    [b.x + 12, b.gateX - 18].forEach((px) => {
+      [b.y - 4, b.y + b.h - 10].forEach((py) => {
+        ctx.fillStyle = theme.railDark;
+        ctx.fillRect(px, py, 12, 14);
+        ctx.fillStyle = theme.railLight;
+        ctx.fillRect(px + 2, py + 2, 8, 4);
+      });
+    });
+
     // Mechanical Bridge Gate at gateX
     const halfH = (b.h - 24) / 2;
     const slideOffset = gateOpenProgress * (halfH - 8);
