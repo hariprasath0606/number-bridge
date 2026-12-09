@@ -1349,6 +1349,9 @@
       }
     } else if (e.code === "KeyM") {
       btnMute.click();
+    } else if (gameState === STATES.TITLE && /^Digit[1-5]$/.test(e.code)) {
+      const lvlIdx = Number(e.code.slice(5)) - 1;
+      if (lvlIdx < window.GAME_LEVELS.length) startLevel(lvlIdx);
     } else if (e.code === "KeyR") {
       if (
         gameState === STATES.PLAYING ||
