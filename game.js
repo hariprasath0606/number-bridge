@@ -197,11 +197,9 @@
   }
 
   function updatePauseButton() {
-    if (gameState === STATES.PAUSED) {
-      btnPause.textContent = "▶ Resume";
-    } else {
-      btnPause.textContent = "⏸ Pause";
-    }
+    const paused = gameState === STATES.PAUSED;
+    btnPause.textContent = paused ? "▶ Resume" : "⏸ Pause";
+    btnPause.setAttribute("aria-pressed", String(paused));
   }
 
   function togglePause() {
@@ -1439,9 +1437,11 @@
     updatePauseButton();
   });
 
+  btnMute.setAttribute("aria-pressed", "false");
   btnMute.addEventListener("click", () => {
     const muted = window.soundEngine.toggleMute();
     btnMute.textContent = muted ? "🔇" : "🔊";
+    btnMute.setAttribute("aria-pressed", String(muted));
     if (!muted) {
       window.soundEngine.playClick();
     }
